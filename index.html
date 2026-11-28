@@ -1,95 +1,224 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Advanced Power and Electrical Systems - APES</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#0b0d10">
+  <title>APES Power — Portfolio de proyectos</title>
+  <meta name="description" content="Portfolio de proyectos de software y hardware para ingeniería eléctrica y sistemas embebidos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
+  <header class="nav-wrap">
+    <nav class="nav container" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Inicio">
+        <img src="images/logo-horizontal.png" alt="APES">
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#sobre">Sobre APES</a>
+        <a href="#software">Software</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#academico">Académico</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#GitHub">GitHub</a>
+      </div>
+    </nav>
+  </header>
 
-<!-- NAV -->
-<header class="nav">
-  <div class="container">
-    <h1 class="logo"><img src="images/apes-logo-horiz.svg" style="width: 100px"></h1>
-    <div class="nav-right">
-      <div class="language-selector">
-        <button class="language-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l.15-.15C9.66 15.66 10.32 15 11 15s1.34.66 1.85 1.85L13 17v-2h-3v2zm6-5H7v-2h9v2z"/>
-          </svg>
-          <span id="current-lang">EN</span>
-        </button>
-        <div class="dropdown-content">
-          <a href="#" data-lang="en">English</a>
-          <a href="#" data-lang="es">Español</a>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="grid-floor" aria-hidden="true"></div>
+      <div class="hero-watermark" aria-hidden="true"></div>
+      <div class="hero-inner container">
+        <div class="hero-copy">
+          <h1><em>Diseño</em> para la <em>industria</em></h1>
+          <p class="hero-lead">Un portfolio de proyectos eléctricos y electrónicos, orientados a aplicaciones industriales, por Adrián Teixeira de Uña.</p>
+          <a class="button button-primary" href="#sobre">Explorar APES <span>↘</span></a>
         </div>
       </div>
-      <nav>
-        <a href="#" data-i18n="nav.home">Home</a>
-        <a href="projects.html" data-i18n="nav.projects">Projects</a>
-        <a href="about.html" data-i18n="nav.about">About</a>
-        <a href="contact.html" data-i18n="nav.contact">Contact</a>
-      </nav>
+    </section>
+
+    <section class="section about" id="sobre">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow"><span>01</span> Sobre APES</p>
+          <h2><em>De la idea al</em><br>sistema funcional.</h2>
+        </div>
+        <div class="about-grid">
+          <p class="about-text">Advanced Power and Electrical Systems (APES) es un portfolio de proyectos y herramientas, donde se reúnen desarrollos independientes que conectan la ingeniería eléctrica con el software y el hardware: herramientas prácticas, diseños abiertos y soluciones con criterio industrial.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects" id="software">
+      <div class="container">
+        <div class="project-header">
+          <p class="eyebrow"><span>02</span> Software</p>
+        </div>
+        <p class="section-intro">Herramientas de software libre para el diseño y cálculo de instalaciones eléctricas, pensadas para agilizar el trabajo de ingeniería con criterio industrial.</p>
+        <article class="project-card software-card">
+          <div class="project-visual">
+            <div class="circuit-lines" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <div class="screen">
+              <div class="screen-top"><span></span><span></span><span></span></div>
+              <div class="screen-title">ELECTRICAL<br>TOOLS</div>
+              <div class="screen-data">
+                <span>LOAD LIST</span><span>LOADS  024</span>
+                <span>BATTERY BANK</span><span>OUTPUT  100%</span>
+              </div>
+            </div>
+          </div>
+          <div class="project-info">
+            <h3>Electrical<br>Tools</h3>
+            <p>Software de diseño de instalaciones eléctricas industriales para crear listas de cargas, arquitectura eléctrica y dimensionamiento de baterías de condensadores. Libre y gratuito. Diseñado para sistemas GNU/Linux, GTK4 y Adwaita (óptimo para escritorios GNOME). También compatible con Windows.</p>
+            <a class="project-link" href="https://github.com/APES-Power/electrical-tools" target="_blank" rel="noopener">Ver en GitHub <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section projects hardware" id="hardware">
+      <div class="container">
+        <div class="project-header">
+          <p class="eyebrow"><span>03</span> Hardware</p>
+        </div>
+        <p class="section-intro">Diseños electrónicos propios, con filosofía modular, que abarcan desde las etapas de control y cómputo hasta las etapas de potencia e instrumentación.</p>
+        <div class="hardware-slider" aria-label="Portfolio de proyectos hardware" tabindex="0">
+          <div class="hardware-slides">
+            <article class="hardware-slide is-active">
+              <div class="project-info">
+                <h3>STM32F411<br>Dev Board</h3>
+                <p>Placa de desarrollo basada en el microcontrolador STM32F411CEU6. Diseñada para prototipado embebido con USB tipo C, con protección de sobrecorrientes y sobretensiones, depuración SWD y una EEPROM comunicada por SPI.</p>
+                <a class="project-link" href="https://github.com/APES-Power/STM32F411CEU6-dev-board" target="_blank" rel="noopener">Ver en GitHub <span>↗</span></a>
+              </div>
+              <div class="project-visual hardware-3d" data-model="3d models/web/stm32f411ceu6-base.glb" aria-label="Modelo 3D de la STM32F411CEU6 Dev Board"></div>
+            </article>
+
+            <article class="hardware-slide">
+              <div class="project-info">
+                <h3>Sensed Buck<br>Converter</h3>
+                <p>Convertidor buck de 5 V a 3.3 V y 1.8 V con medición de tensión y corriente en sus principales raíles, mediante shunts y amplificadores de instrumentación.</p>
+                <a class="project-link" href="https://github.com/APES-Power/sensed-buck-converter" target="_blank" rel="noopener">Ver en GitHub <span>↗</span></a>
+              </div>
+              <div class="project-visual hardware-3d" data-model="3d models/web/buck-converter-kicad.glb" aria-label="Modelo 3D del Sensed Buck Converter"></div>
+            </article>
+          </div>
+
+          <div class="hardware-controls">
+            <span class="hardware-counter" aria-live="polite"><b>01</b> / 02</span>
+            <div class="hardware-dots" role="tablist" aria-label="Seleccionar proyecto">
+              <button type="button" class="hardware-dot is-active" aria-label="Proyecto 1"></button>
+              <button type="button" class="hardware-dot" aria-label="Proyecto 2"></button>
+            </div>
+            <div class="hardware-arrows">
+              <button type="button" class="hardware-arrow hardware-prev" aria-label="Proyecto anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              </button>
+              <button type="button" class="hardware-arrow hardware-next" aria-label="Proyecto siguiente">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section academic" id="academico">
+      <div class="container">
+        <div class="project-header">
+          <p class="eyebrow"><span>04</span> Académico</p>
+        </div>
+        <p class="section-intro">Trabajos académicos centrados en el control de motores eléctricos de imanación permanente: desde el diseño del hardware de potencia hasta los algoritmos de control.</p>
+        <div class="academic-card">
+          <div class="academic-list" role="tablist" aria-label="Trabajos académicos">
+            <button type="button" class="academic-item is-active" role="tab" aria-selected="true"
+              data-pdf="pdf/TFG_Teixeira_de_U%C3%B1a_Adri%C3%A1n.pdf">
+              <span class="academic-meta">Trabajo de Fin de Grado - 2026</span>
+              <strong>Implementación de Control Vectorial Borroso para motores de imanación permanente con baja resolución de realimentación de ángulo.</strong>
+              <span class="academic-desc">Implementación de control vectorial borroso para motores de imanes permanentes con baja resolución en la realimentación de ángulo.</span>
+            </button>
+            <button type="button" class="academic-item" role="tab" aria-selected="false"
+              data-pdf="pdf/TFG1_Teixeira_de_U%C3%B1a_Adri%C3%A1n.pdf">
+              <span class="academic-meta">Trabajo de Fin de Grado - 2025</span>
+              <strong>Diseño de un controlador de velocidad eléctrico (ESC) para el control de motores de corriente continua sin escobillas (BLDC)</strong>
+              <span class="academic-desc">Diseño de un ESC para el control de motores de corriente continua sin escobillas.</span>
+            </button>
+          </div>
+          <div class="academic-viewer">
+            <div class="viewer-bar">
+              <span class="viewer-title">PDF</span>
+              <a class="viewer-open" href="pdf/TFG_Teixeira_de_U%C3%B1a_Adri%C3%A1n.pdf" target="_blank" rel="noopener">Abrir en pestaña nueva <span>↗</span></a>
+            </div>
+            <iframe class="viewer-frame" title="Visor de PDF del trabajo académico" loading="lazy"></iframe>
+            <p class="viewer-fallback">Tu navegador no muestra PDF integrados. <a class="viewer-open" href="pdf/TFG_Teixeira_de_U%C3%B1a_Adri%C3%A1n.pdf" target="_blank" rel="noopener">Abrir el PDF ↗</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section me" id="sobre-mi">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow"><span>05</span> Sobre mí</p>
+          <h2>Pasión por la ingeniería</h2>
+        </div>
+        <div class="me-grid">
+          <div class="me-bio">
+            <p>Nacido en Astorga (León), me fui a Madrid para terminar siendo Graduado en Ingeniería Eléctrica e Ingeniería Electrónica Industrial y Automática por la Universidad Politécnica de Madrid. Posteriormente volví a mi ciudad natal, donde continúo mi desarrollo profesional trabajando en labores de consultoría de ingeniería industrial y oficina técnica. Mi desarrollo académico se centra en áreas como la electrónica de potencia, el control de motores y los sistemas embebidos.</p>
+            <p>APES es el lugar donde reúno lo que diseño por mi cuenta, desde placas y convertidores hasta herramientas de software, con el objetivo de que sean útiles en aplicaciones industriales reales.</p>
+            <a class="project-link me-link" href="https://www.linkedin.com/in/adriantdu/" target="_blank" rel="noopener"><span class="link-label"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>Ver perfil en LinkedIn</span> <span>↗</span></a>
+          </div>
+          <ol class="me-timeline" aria-label="Formación">
+            <li>
+              <span class="academic-meta">2026</span>
+              <strong>Grado en Ingeniería Electrónica Industrial y Automática</strong>
+              <span>Universidad Politécnica de Madrid · ETSIDI</span>
+            </li>
+            <li>
+              <span class="academic-meta">2025</span>
+              <strong>Grado en Ingeniería Eléctrica</strong>
+              <span>Universidad Politécnica de Madrid · ETSIDI</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="GitHub">
+      <div class="container contact-inner">
+        <div>
+          <p class="eyebrow"><span>06</span> GitHub</p>
+          <h2>Explora<br><em>proyectos</em></h2>
+        </div>
+        <div class="contact-action">
+          <p>Explora los proyectos, descubre su código y participa en su desarrollo en GitHub.</p>
+          <a class="button button-light" href="https://github.com/APES-Power" target="_blank" rel="noopener"><span class="link-label"><svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>Ver en GitHub</span><span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <img src="images/logo-horizontal.png" alt="APES">
+      <p class="footer-motto"></p>
+      <p class="footer-motto">© 2026 Advanced Power and Electrical Systems</p>
     </div>
-  </div>
-</header>
+  </footer>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-content">
-    <h2 data-i18n="hero.title">Trust the monkeys</h2>
-    <p data-i18n="hero.subtitle">Intelligent solutions from the ground-up.</p>
-    <button onclick="window.location.href='projects.html'" data-i18n="hero.button">
-  Explore
-</button>
-  </div>
-</section>
-
-<!-- FEATURE GRID -->
-<section class="features container">
-  <div class="feature">
-    <h3 data-i18n="feature1.title">Power Electronics</h3>
-    <p data-i18n="feature1.desc">From IC power delivery to grid voltage applications</p>
-  </div>
-  <div class="feature">
-    <h3 data-i18n="feature2.title">Low voltage projects</h3>
-    <p data-i18n="feature2.desc">Legalization projects for the Spanish Administration</p>
-  </div>
-  <div class="feature">
-    <h3 data-i18n="feature3.title">Digital electronics</h3>
-    <p data-i18n="feature3.desc">Microprocessor and FPGA hardware and firmware solutions</p>
-  </div>
-  <div class="feature">
-    <h3 data-i18n="feature4.title">Control Engineering</h3>
-    <p data-i18n="feature4.desc">From basic PID controllers to Fuzzy Logic systems</p>
-  </div>
-  <div class="feature">
-    <h3 data-i18n="feature5.title">Lighting Projects</h3>
-    <p data-i18n="feature5.desc">Low-energy lighting solutions for residential and industrial applications</p>
-  </div>
-  <div class="feature">
-    <h3 data-i18n="feature6.title">Product Development</h3>
-    <p data-i18n="feature6.desc">House designed, robust, modular and affordable electronics</p>
-  </div>
-</section>
-
-<!-- IMAGE SHOWCASE -->
-<section class="showcase">
-  <img src="https://via.placeholder.com/1200x600" alt="">
-</section>
-
-<!-- ABOUT -->
-<section class="about container">
-  <h2 data-i18n="about.title">About APES</h2>
-  <p data-i18n="about.story">Passionate primates dedicated to innovative electrical solutions. From concept to implementation, we got you covered!</p>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p data-i18n="footer.copyright">© 2026 Advanced Power and Electrical Solutions</p>
-</footer>
-
-<script src="script.js"></script>
+  <script>
+    window.__modelErrors = [];
+    window.addEventListener('error', (event) => window.__modelErrors.push(event.message));
+    window.addEventListener('unhandledrejection', (event) => window.__modelErrors.push(String(event.reason)));
+  </script>
+  <script type="module" src="script.js?v=6"></script>
 </body>
 </html>

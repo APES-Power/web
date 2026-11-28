@@ -1,145 +1,217 @@
-// Translations object
-const translations = {
-  en: {
-    // Nav
-    "nav.home": "Home",
-    "nav.projects": "Projects",
-    "nav.about": "About",
-    "nav.contact": "Contact",
-    // Index
-    "hero.title": "Trust the monkeys",
-    "hero.subtitle": "Intelligent solutions from the ground-up.",
-    "hero.button": "Explore",
-    "feature1.title": "Power Electronics",
-    "feature1.desc": "From IC power delivery to grid voltage applications",
-    "feature2.title": "Low voltage projects",
-    "feature2.desc": "Legalization projects for the Spanish Administration",
-    "feature3.title": "Digital electronics",
-    "feature3.desc": "Microprocessor and FPGA hardware and firmware solutions",
-    "feature4.title": "Control Engineering",
-    "feature4.desc": "From basic PID controllers to Fuzzy Logic systems",
-    "feature5.title": "Lighting Projects",
-    "feature5.desc": "Low-energy lighting solutions for residential and industrial applications",
-    "feature6.title": "Product Development",
-    "feature6.desc": "Our designed, robust, modular and affordable electronics",
-    // About
-    "about.title": "About APES",
-    "about.story": "Passionate primates dedicated to innovative electrical solutions. From concept to implementation, we got you covered!",
-    "about.mission.title": "Our Mission",
-    "about.mission.desc": "Describe your vision and goals.",
-    "about.values.title": "Our Values",
-    "about.values.desc": "Minimalism, quality, innovation — or whatever fits you.",
-    // Projects
-    "projects.title": "Projects",
-    "project1.title": "Project One",
-    "project1.desc": "Short description of the project.",
-    "project2.title": "Project Two",
-    "project2.desc": "Short description of the project.",
-    "project3.title": "Project Three",
-    "project3.desc": "Short description of the project.",
-    // Contact
-    "contact.title": "Contact",
-    "contact.name": "Your Name",
-    "contact.email": "Your Email",
-    "contact.message": "Your Message",
-    "contact.send": "Send Message",
-    // Footer
-    "footer.copyright": "© 2026 Advanced Power and Electrical Solutions"
-  },
-  es: {
-    // Nav
-    "nav.home": "Inicio",
-    "nav.projects": "Proyectos",
-    "nav.about": "Acerca de",
-    "nav.contact": "Contacto",
-    // Index
-    "hero.title": "Confía en los monos",
-    "hero.subtitle": "Soluciones inteligentes desde cero.",
-    "hero.button": "Explorar",
-    "feature1.title": "Electrónica de Potencia",
-    "feature1.desc": "Desde etapas de potencia de circuitos integrados hasta aplicaciones de tensión de red",
-    "feature2.title": "Proyectos de Baja Tensión",
-    "feature2.desc": "Proyectos de legalización para la Administración Española",
-    "feature3.title": "Electrónica Digital",
-    "feature3.desc": "Soluciones de hardware y firmware para microprocesadores y FPGAs",
-    "feature4.title": "Ingeniería de Control",
-    "feature4.desc": "Desde controladores PID básicos hasta sistemas de Lógica Borrosa",
-    "feature5.title": "Proyectos de Iluminación",
-    "feature5.desc": "Soluciones de iluminación de alta eficiencia para aplicaciones residenciales e industriales",
-    "feature6.title": "Desarrollo de Productos",
-    "feature6.desc": "Electrónica de diseño propio, robusta, modular y asequible",
-    // About
-    "about.title": "Acerca de APES",
-    "about.story": "Primates apasionados dedicados a soluciones eléctricas innovadoras. Desde el concepto hasta la implementación, ¡te tenemos cubierto!",
-    "about.mission.title": "Nuestra Misión",
-    "about.mission.desc": "Describe tu visión y objetivos.",
-    "about.values.title": "Nuestros Valores",
-    "about.values.desc": "Minimalismo, calidad, innovación — o lo que te quede bien.",
-    // Projects
-    "projects.title": "Proyectos",
-    "project1.title": "Proyecto Uno",
-    "project1.desc": "Breve descripción del proyecto.",
-    "project2.title": "Proyecto Dos",
-    "project2.desc": "Breve descripción del proyecto.",
-    "project3.title": "Proyecto Tres",
-    "project3.desc": "Breve descripción del proyecto.",
-    // Contact
-    "contact.title": "Contacto",
-    "contact.name": "Tu Nombre",
-    "contact.email": "Tu Correo Electrónico",
-    "contact.message": "Tu Mensaje",
-    "contact.send": "Enviar Mensaje",
-    // Footer
-    "footer.copyright": "© 2026 Advanced Power and Electrical Solutions"
-  }
-};
+import * as THREE from './vendor/three.module.js';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { GLTFLoader } from './vendor/GLTFLoader.js';
 
-// Current language
-let currentLang = localStorage.getItem('lang') || 'en';
+const menuButton = document.querySelector('.menu-button');
+const navLinks = document.querySelector('.nav-links');
 
-// Translate function
-function translate(lang) {
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (translations[lang][key]) {
-      el.innerText = translations[lang][key];
-    }
+menuButton?.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+});
+
+navLinks?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuButton?.setAttribute('aria-expanded', 'false');
   });
-  // Update placeholders
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    if (translations[lang][key]) {
-      el.placeholder = translations[lang][key];
-    }
-  });
-  // Update current lang display
-  document.getElementById('current-lang').innerText = lang.toUpperCase();
-  currentLang = lang;
-  localStorage.setItem('lang', lang);
-}
+});
 
-// Toggle dropdown
-function toggleDropdown() {
-  const dropdown = document.querySelector('.dropdown-content');
-  dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
-}
+const revealTargets = document.querySelectorAll('.section-heading, .about-grid, .me-grid, .project-card, .contact-inner');
 
-// Event listeners
-document.addEventListener('DOMContentLoaded', () => {
-  translate(currentLang);
-  document.querySelector('.language-btn').addEventListener('click', toggleDropdown);
-  document.querySelectorAll('.dropdown-content a').forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const lang = e.target.getAttribute('data-lang');
-      translate(lang);
-      toggleDropdown();
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
     });
+  }, { threshold: 0.12 });
+
+  revealTargets.forEach((target) => observer.observe(target));
+}
+
+const hardwareSlides = [...document.querySelectorAll('.hardware-slide')];
+const hardwareDots = [...document.querySelectorAll('.hardware-dot')];
+const hardwarePrev = document.querySelector('.hardware-prev');
+const hardwareNext = document.querySelector('.hardware-next');
+let hardwareIndex = 0;
+
+function showHardwareSlide(index) {
+  if (!hardwareSlides.length) return;
+  hardwareIndex = (index + hardwareSlides.length) % hardwareSlides.length;
+  hardwareSlides.forEach((slide, i) => slide.classList.toggle('is-active', i === hardwareIndex));
+  hardwareDots.forEach((dot, i) => dot.classList.toggle('is-active', i === hardwareIndex));
+  const counter = document.querySelector('.hardware-counter');
+  if (counter) {
+    const pad = (n) => String(n).padStart(2, '0');
+    counter.innerHTML = `<b>${pad(hardwareIndex + 1)}</b> / ${pad(hardwareSlides.length)}`;
+  }
+}
+
+hardwarePrev?.addEventListener('click', () => showHardwareSlide(hardwareIndex - 1));
+hardwareNext?.addEventListener('click', () => showHardwareSlide(hardwareIndex + 1));
+hardwareDots.forEach((dot, i) => dot.addEventListener('click', () => showHardwareSlide(i)));
+
+const hardwareSlider = document.querySelector('.hardware-slider');
+hardwareSlider?.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowLeft') showHardwareSlide(hardwareIndex - 1);
+  if (event.key === 'ArrowRight') showHardwareSlide(hardwareIndex + 1);
+});
+
+// Visor de trabajos académicos: el PDF solo se carga al acercarse a la sección
+// (uno de los archivos pesa ~60 MB) y se cambia al pulsar cada trabajo.
+const academicItems = [...document.querySelectorAll('.academic-item')];
+const academicViewer = document.querySelector('.academic-viewer');
+const viewerFrame = academicViewer?.querySelector('.viewer-frame');
+const viewerTitle = academicViewer?.querySelector('.viewer-title');
+const viewerLinks = academicViewer ? [...academicViewer.querySelectorAll('.viewer-open')] : [];
+let viewerActive = false;
+
+// Los navegadores móviles (p. ej. Chrome en Android) no incrustan PDF: se ofrece el enlace.
+if (academicViewer && navigator.pdfViewerEnabled === false) {
+  academicViewer.classList.add('no-embed');
+}
+
+function showAcademicWork(item) {
+  if (!item || !academicViewer) return;
+  academicItems.forEach((other) => {
+    const isActive = other === item;
+    other.classList.toggle('is-active', isActive);
+    other.setAttribute('aria-selected', String(isActive));
   });
-  // Close dropdown when clicking outside
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.language-selector')) {
-      document.querySelector('.dropdown-content').style.display = 'none';
-    }
+  const pdf = item.dataset.pdf;
+  viewerTitle.textContent = item.querySelector('strong')?.textContent ?? 'PDF';
+  viewerLinks.forEach((link) => { link.href = pdf; });
+  if (viewerActive && !academicViewer.classList.contains('no-embed')) {
+    viewerFrame.src = `${pdf}#view=FitH`;
+  }
+}
+
+academicItems.forEach((item) => item.addEventListener('click', () => {
+  viewerActive = true;
+  showAcademicWork(item);
+}));
+
+if (academicViewer) {
+  const activateViewer = () => {
+    viewerActive = true;
+    showAcademicWork(academicItems.find((item) => item.classList.contains('is-active')) ?? academicItems[0]);
+  };
+  if ('IntersectionObserver' in window) {
+    const viewerObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        activateViewer();
+        viewerObserver.disconnect();
+      }
+    }, { rootMargin: '300px 0px' });
+    viewerObserver.observe(academicViewer);
+  } else {
+    activateViewer();
+  }
+}
+
+const modelContainers = [...document.querySelectorAll('.hardware-3d')];
+
+function showModelMessage(container, text) {
+  let box = container.querySelector('.model-message');
+  if (!box) {
+    box = document.createElement('p');
+    box.className = 'model-message';
+    container.appendChild(box);
+  }
+  box.textContent = text;
+}
+
+const gltfLoader = new GLTFLoader();
+
+if (location.protocol === 'file:') {
+  console.warn('Los modelos 3D necesitan servirse por HTTP (p. ej. `python3 -m http.server`).');
+}
+
+modelContainers.forEach((container) => {
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#242a30');
+
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 1000);
+  camera.position.set(0, 0, 120);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  container.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.autoRotate = true;
+  controls.autoRotateSpeed = 0.7;
+  controls.target.set(0, 0, 0);
+
+  scene.add(new THREE.HemisphereLight('#ffffff', '#1b2024', 2.2));
+  const keyLight = new THREE.DirectionalLight('#ffffff', 3);
+  keyLight.position.set(40, 70, 50);
+  scene.add(keyLight);
+
+  showModelMessage(container, 'Cargando modelo 3D…');
+  gltfLoader.loadAsync(container.dataset.model, (event) => {
+    if (event.total) showModelMessage(container, `Cargando modelo 3D… ${Math.round(event.loaded / event.total * 100)} %`);
+  }).then((gltf) => {
+    // Se deja el eje Z de KiCad (cara de componentes) mirando a la cámara: la placa se ve de pie, de frente.
+    const model = new THREE.Group();
+    gltf.scene.rotation.x = 0;
+    model.add(gltf.scene);
+    model.traverse((object) => {
+      if (object.isMesh) object.material.side = THREE.DoubleSide;
+    });
+
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const scale = 65 / Math.max(size.x, size.y, size.z, 0.001);
+    model.position.copy(center).multiplyScalar(-scale);
+    model.scale.setScalar(scale);
+    scene.add(model);
+
+    const fittedSize = size.clone().multiplyScalar(scale);
+    const distance = Math.max(fittedSize.x, fittedSize.y, fittedSize.z) * 2.2;
+
+    // Plano de referencia: rejilla de 10 unidades con los ejes en el azul de la marca,
+    // justo debajo de la placa. La niebla la difumina hacia el fondo.
+    const grid = new THREE.GridHelper(600, 60, '#2878f0', '#3e464f');
+    grid.position.y = -fittedSize.y / 2 - 0.05;
+    scene.add(grid);
+    const cameraDistance = Math.max(90, distance);
+    scene.fog = new THREE.Fog('#242a30', cameraDistance * 1.3, cameraDistance * 2.8);
+
+    camera.position.set(0, 35, cameraDistance);
+    camera.lookAt(0, 0, 0);
+    controls.update();
+    container.querySelector('.model-message')?.remove();
+  }).catch((error) => {
+    console.error('No se pudo cargar el modelo 3D:', container.dataset.model, error);
+    showModelMessage(container, location.protocol === 'file:'
+      ? 'El modelo 3D no se puede cargar abriendo el archivo directamente. Sirve la web por HTTP (p. ej. python3 -m http.server).'
+      : 'No se pudo cargar el modelo 3D.');
   });
+
+  function resize() {
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+
+  function animate() {
+    controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
+  }
+
+  new ResizeObserver(resize).observe(container);
+  resize();
+  animate();
 });
